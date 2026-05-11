@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+/build/
+/captures/
+/.DS_Store
+**/build/
+/.tmp_pdfenv/
+/debug_logs/
+/edge-tap-backoffice/
+/releases/
+/tmp/
+/tmp-terminal-screen.png
+/submission-screenshots/

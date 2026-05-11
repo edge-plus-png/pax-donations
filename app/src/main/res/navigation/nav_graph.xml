@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/launchRouterFragment">
+
+    <fragment
+        android:id="@+id/launchRouterFragment"
+        android:name="uk.edge.donations.ui.launch.LaunchRouterFragment"
+        android:label="Launch">
+        <action
+            android:id="@+id/action_launchRouterFragment_to_pairingFragment"
+            app:destination="@id/pairingFragment"
+            app:popUpTo="@id/launchRouterFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_launchRouterFragment_to_donationHomeFragment"
+            app:destination="@id/donationHomeFragment"
+            app:popUpTo="@id/launchRouterFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pairingFragment"
+        android:name="uk.edge.donations.ui.pairing.PairingFragment"
+        android:label="Link terminal">
+        <action
+            android:id="@+id/action_pairingFragment_to_donationHomeFragment"
+            app:destination="@id/donationHomeFragment"
+            app:popUpTo="@id/pairingFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/setupOwnerNameFragment"
+        android:name="uk.edge.donations.ui.setup.SetupOwnerNameFragment"
+        android:label="Owner name">
+        <action
+            android:id="@+id/action_setupOwnerNameFragment_to_setupPinFragment"
+            app:destination="@id/setupPinFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/setupPinFragment"
+        android:name="uk.edge.donations.ui.setup.SetupPinFragment"
+        android:label="Enter PIN">
+        <action
+            android:id="@+id/action_setupPinFragment_to_setupConfirmPinFragment"
+            app:destination="@id/setupConfirmPinFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/setupConfirmPinFragment"
+        android:name="uk.edge.donations.ui.setup.SetupConfirmPinFragment"
+        android:label="Confirm PIN">
+        <action
+            android:id="@+id/action_setupConfirmPinFragment_to_setupCustomDonationFragment"
+            app:destination="@id/setupCustomDonationFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/setupAmountsFragment"
+        android:name="uk.edge.donations.ui.setup.SetupAmountsFragment"
+        android:label="Donation amounts">
+        <action
+            android:id="@+id/action_setupAmountsFragment_to_donationHomeFragment"
+            app:destination="@id/donationHomeFragment"
+            app:popUpTo="@id/setupOwnerNameFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/setupCustomDonationFragment"
+        android:name="uk.edge.donations.ui.setup.SetupCustomDonationFragment"
+        android:label="Custom donations">
+        <action
+            android:id="@+id/action_setupCustomDonationFragment_to_setupAmountsFragment"
+            app:destination="@id/setupAmountsFragment" />
+        <action
+            android:id="@+id/action_setupCustomDonationFragment_to_donationHomeFragment"
+            app:destination="@id/donationHomeFragment"
+            app:popUpTo="@id/setupOwnerNameFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/donationHomeFragment"
+        android:name="uk.edge.donations.ui.donation.DonationHomeFragment"
+        android:label="Donations">
+        <action
+            android:id="@+id/action_donationHomeFragment_to_donationCustomAmountFragment"
+            app:destination="@id/donationCustomAmountFragment" />
+        <action
+            android:id="@+id/action_donationHomeFragment_to_donationProcessingFragment"
+            app:destination="@id/donationProcessingFragment" />
+        <action
+            android:id="@+id/action_donationHomeFragment_to_adminPinFragment"
+            app:destination="@id/adminPinFragment">
+            <argument
+                android:name="targetAction"
+                app:argType="string"
+                android:defaultValue="options" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/donationCustomAmountFragment"
+        android:name="uk.edge.donations.ui.donation.DonationCustomAmountFragment"
+        android:label="Custom amount">
+        <action
+            android:id="@+id/action_donationCustomAmountFragment_to_donationProcessingFragment"
+            app:destination="@id/donationProcessingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/donationProcessingFragment"
+        android:name="uk.edge.donations.ui.donation.DonationProcessingFragment"
+        android:label="Processing">
+        <action
+            android:id="@+id/action_donationProcessingFragment_to_donationThankYouFragment"
+            app:destination="@id/donationThankYouFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/donationThankYouFragment"
+        android:name="uk.edge.donations.ui.donation.DonationThankYouFragment"
+        android:label="Thank you">
+        <action
+            android:id="@+id/action_donationThankYouFragment_to_donationHomeFragment"
+            app:destination="@id/donationHomeFragment"
+            app:popUpTo="@id/donationHomeFragment"
+            app:launchSingleTop="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminOptionsFragment"
+        android:name="uk.edge.donations.ui.admin.AdminOptionsFragment"
+        android:label="Options">
+        <action
+            android:id="@+id/action_adminOptionsFragment_to_adminReportFragment"
+            app:destination="@id/adminReportFragment" />
+        <action
+            android:id="@+id/action_adminOptionsFragment_to_adminConnectivityFragment"
+            app:destination="@id/adminConnectivityFragment" />
+        <action
+            android:id="@+id/action_adminOptionsFragment_to_adminRefundFragment"
+            app:destination="@id/adminRefundFragment" />
+        <action
+            android:id="@+id/action_adminOptionsFragment_to_adminSettingsFragment"
+            app:destination="@id/adminSettingsFragment" />
+        <action
+            android:id="@+id/action_adminOptionsFragment_to_adminHistoryFragment"
+            app:destination="@id/adminHistoryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminReportFragment"
+        android:name="uk.edge.donations.ui.admin.AdminReportFragment"
+        android:label="Z report" />
+
+    <fragment
+        android:id="@+id/adminHistoryFragment"
+        android:name="uk.edge.donations.ui.admin.AdminHistoryFragment"
+        android:label="Transaction history" />
+
+    <fragment
+        android:id="@+id/adminRefundFragment"
+        android:name="uk.edge.donations.ui.admin.AdminRefundFragment"
+        android:label="Refund" />
+
+    <fragment
+        android:id="@+id/adminConnectivityFragment"
+        android:name="uk.edge.donations.ui.admin.AdminConnectivityFragment"
+        android:label="Connectivity">
+        <action
+            android:id="@+id/action_adminConnectivityFragment_to_adminWifiSetupFragment"
+            app:destination="@id/adminWifiSetupFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminWifiSetupFragment"
+        android:name="uk.edge.donations.ui.admin.AdminWifiSetupFragment"
+        android:label="@string/wifi_setup_title" />
+
+    <fragment
+        android:id="@+id/adminPinFragment"
+        android:name="uk.edge.donations.ui.admin.AdminPinFragment"
+        android:label="Admin PIN">
+        <argument
+            android:name="targetAction"
+            app:argType="string"
+            android:defaultValue="settings" />
+        <action
+            android:id="@+id/action_adminPinFragment_to_adminOptionsFragment"
+            app:destination="@id/adminOptionsFragment" />
+        <action
+            android:id="@+id/action_adminPinFragment_to_adminSettingsFragment"
+            app:destination="@id/adminSettingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminSettingsFragment"
+        android:name="uk.edge.donations.ui.admin.AdminSettingsFragment"
+        android:label="Admin settings">
+        <action
+            android:id="@+id/action_adminSettingsFragment_to_adminHistoryFragment"
+            app:destination="@id/adminHistoryFragment" />
+    </fragment>
+
+</navigation>

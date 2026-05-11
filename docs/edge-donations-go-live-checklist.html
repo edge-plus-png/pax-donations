@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Edge Donations Go-Live Checklist</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 32px;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+
+    h1, h2 {
+      color: #0f4c81;
+    }
+
+    .section {
+      background: #ffffff;
+      border: 1px solid #dbe3ea;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 12px;
+      background: #eef6ff;
+      border-left: 4px solid #0f4c81;
+    }
+  </style>
+</head>
+<body>
+  <h1>Edge Donations Live Test Checklist</h1>
+
+  <div class="section">
+    <h2>1. Terminal Readiness</h2>
+    <ul>
+      <li><input type="checkbox"> Donations app installs and launches cleanly on the PAX terminal</li>
+      <li><input type="checkbox"> Terminal links to Ops using setup code</li>
+      <li><input type="checkbox"> Merchant name, merchant code, and terminal assignment are populated correctly</li>
+      <li><input type="checkbox"> Wi-Fi or mobile connection is visible in the top status bar</li>
+      <li><input type="checkbox"> Back-office sync status is visible in the top status bar</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>2. Public Donation Flow</h2>
+    <ul>
+      <li><input type="checkbox"> Donation home screen shows 4 fixed amount buttons</li>
+      <li><input type="checkbox"> Custom amount button appears when enabled</li>
+      <li><input type="checkbox"> Fixed amount donation starts card payment correctly</li>
+      <li><input type="checkbox"> Custom amount donation starts card payment correctly</li>
+      <li><input type="checkbox"> Successful donation shows thank-you screen</li>
+      <li><input type="checkbox"> Optional receipt flow works at end of donation</li>
+      <li><input type="checkbox"> Terminal returns automatically to donation home after each donation</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>3. Payments</h2>
+    <ul>
+      <li><input type="checkbox"> POSitive App2App handoff opens correctly</li>
+      <li><input type="checkbox"> Approved card payment returns correctly to Donations app</li>
+      <li><input type="checkbox"> Declined payment returns cleanly to Donations app</li>
+      <li><input type="checkbox"> Cancelled payment returns cleanly to Donations app</li>
+      <li><input type="checkbox"> Timeout or interrupted payment recovers safely</li>
+      <li><input type="checkbox"> Repeated back-to-back donations work without app restart</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>4. Hidden Admin Flow</h2>
+    <ul>
+      <li><input type="checkbox"> Secret admin entry works from donation home</li>
+      <li><input type="checkbox"> Admin PIN protects settings access</li>
+      <li><input type="checkbox"> Admin PIN protects app exit</li>
+      <li><input type="checkbox"> Sync now works from admin settings</li>
+      <li><input type="checkbox"> Unpair terminal works from admin settings</li>
+      <li><input type="checkbox"> Today totals and Z-report screen opens correctly</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>5. Offline and Sync</h2>
+    <ul>
+      <li><input type="checkbox"> Donations queue locally when network is unavailable</li>
+      <li><input type="checkbox"> Queued donations sync automatically when network returns</li>
+      <li><input type="checkbox"> Donation transactions appear correctly in Ops</li>
+      <li><input type="checkbox"> Product type is recorded as DONATIONS in Ops</li>
+      <li><input type="checkbox"> Terminal remains usable during short network loss</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>6. Pilot Sign-Off</h2>
+    <ul>
+      <li><input type="checkbox"> No launch crashes during repeated daily use</li>
+      <li><input type="checkbox"> No blocked payment states left on terminal</li>
+      <li><input type="checkbox"> No donor-facing navigation escapes from kiosk flow</li>
+      <li><input type="checkbox"> Merchant can use setup/admin flow without support help</li>
+      <li><input type="checkbox"> Live pilot merchant approves terminal experience</li>
+      <li><input type="checkbox"> Ready for PAX submission</li>
+    </ul>
+    <div class="note">
+      Recommended release gate: complete a short live pilot first, then submit to PAX once pairing, payments, sync, and kiosk behavior are all stable.
+    </div>
+  </div>
+</body>
+</html>

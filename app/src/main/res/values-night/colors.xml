@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#136EF6</color>
+    <color name="brand_primary_dark">#0E57C4</color>
+    <color name="surface_base">#F8F8F8</color>
+    <color name="surface_panel">#FFFFFF</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="border_soft">#E5E7EB</color>
+    <color name="success_text">#166534</color>
+    <color name="warning_text">#B45309</color>
+    <color name="error_text">#B42318</color>
+</resources>
